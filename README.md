@@ -15,8 +15,15 @@ Univerzální Python aplikace pro správu a ovládání LEDVANCE SMART+WIFI zař
 
 ## 🚀 Rychlý start
 
-### 1. Instalace závislostí
-```powershell
+### 1. Klonování a nastavení prostředí
+```bash
+# Klonovat repozitář
+git clone <repository-url>
+cd LEDVANCE_projekt
+
+# Vytvořit virtuální prostředí
+python -m venv .venv
+
 # Aktivace virtuálního prostředí (Windows)
 .venv\Scripts\Activate.ps1
 
@@ -24,7 +31,27 @@ Univerzální Python aplikace pro správu a ovládání LEDVANCE SMART+WIFI zař
 pip install -r requirements.txt
 ```
 
-### 2. Spuštění aplikace
+### 2. ⚠️ Konfigurace (DŮLEŽITÉ!)
+
+**Před prvním spuštěním musíte vytvořit konfigurační soubory:**
+
+```bash
+# Zkopírujte šablony
+cp tinytuya.json.example tinytuya.json
+cp devices.json.example devices.json
+```
+
+**Upravte `tinytuya.json` s vašimi Tuya API údaji:**
+- Získejte API klíče z [Tuya IoT Platform](https://iot.tuya.com)
+- Vyplňte `apiKey`, `apiSecret` a `apiRegion`
+
+**Upravte `devices.json` s informacemi o vašich zařízeních:**
+- Použijte `python -m tinytuya wizard` pro získání lokálních klíčů
+- Vyplňte ID, klíče a MAC adresy vašich zařízení
+
+⚠️ **BEZPEČNOST**: Soubory `tinytuya.json` a `devices.json` obsahují citlivé údaje a jsou automaticky ignorovány Gitem. **NIKDY** je nenahrávejte na GitHub! Viz [SECURITY.md](SECURITY.md) pro více informací.
+
+### 3. Spuštění aplikace
 ```powershell
 python main.py
 ```
@@ -33,13 +60,19 @@ python main.py
 
 ```
 LEDVANCE_projekt/
-├── 📄 main.py              # Hlavní univerzální aplikace
-├── 📄 devices.json         # Databáze zařízení (ID, MAC, klíče)
-├── 📄 device_ips.json      # Cache IP adres zařízení
-├── 📄 tinytuya.json        # Tuya Cloud konfigurace
-├── 📄 requirements.txt     # Python závislosti
-├── 📄 README.md           # Tato dokumentace
-└── 📂 .venv/              # Virtuální Python prostředí
+├── 📄 main.py                    # Hlavní univerzální aplikace
+├── 📄 devices.json.example       # Šablona pro databázi zařízení
+├── 📄 tinytuya.json.example      # Šablona pro Tuya Cloud konfiguraci
+├── 📄 requirements.txt           # Python závislosti
+├── 📄 README.md                  # Tato dokumentace
+├── 📄 SECURITY.md                # Bezpečnostní informace
+├── 📄 .gitignore                 # Git ignore (chrání citlivé soubory)
+└── 📂 .venv/                     # Virtuální Python prostředí
+
+Citlivé soubory (IGNOROVÁNY Gitem):
+├── 📄 devices.json               # Vaše zařízení (NEPUBLIKOVAT!)
+├── 📄 tinytuya.json              # Vaše API klíče (NEPUBLIKOVAT!)
+└── 📄 device_ips.json            # Cache IP adres (automaticky generovaný)
 ```
 
 ## 🎛️ Funkce aplikace
@@ -103,20 +136,44 @@ LEDVANCE_projekt/
 
 ## 🛠️ Konfigurace
 
+⚠️ **Všechny příklady níže jsou pouze ilustrativní. Použijte dodané `.example` soubory jako šablony!**
+
+### tinytuya.json struktura
+```json
+{
+  "apiKey": "your_api_key_here",
+  "apiSecret": "your_api_secret_here",
+  "apiRegion": "eu",
+  "apiDeviceID": "scan"
+}
+```
+
+**Jak získat API klíče:**
+1. Zaregistrujte se na [Tuya IoT Platform](https://iot.tuya.com)
+2. Vytvořte Cloud Project
+3. Zkopírujte API Access ID (apiKey) a Access Secret (apiSecret)
+4. Vyberte správný region (eu, us, cn, in)
+
 ### devices.json struktura
 ```json
 {
-  "device_id": {
+  "device_id_from_tuya": {
     "name": "Název zařízení",
-    "id": "device_id", 
-    "key": "lokální_klíč",
+    "id": "device_id_from_tuya", 
+    "key": "local_key_from_tuya",
     "mac": "aa:bb:cc:dd:ee:ff",
     "product_name": "LEDVANCE WIFI PLUG"
   }
 }
 ```
 
-### device_ips.json cache
+**Jak získat informace o zařízeních:**
+```bash
+# Použijte TinyTuya wizard
+python -m tinytuya wizard
+```
+
+### device_ips.json cache (automaticky generovaný)
 ```json
 {
   "device_id": "192.168.1.100"
