@@ -35,8 +35,14 @@ pip install -r requirements.txt
 
 **Před prvním spuštěním musíte vytvořit konfigurační soubory:**
 
+```powershell
+# Zkopírujte šablony (Windows PowerShell)
+Copy-Item tinytuya.json.example tinytuya.json
+Copy-Item devices.json.example devices.json
+```
+
 ```bash
-# Zkopírujte šablony
+# Nebo v Linux/Mac
 cp tinytuya.json.example tinytuya.json
 cp devices.json.example devices.json
 ```
@@ -66,6 +72,7 @@ LEDVANCE_projekt/
 ├── 📄 requirements.txt           # Python závislosti
 ├── 📄 README.md                  # Tato dokumentace
 ├── 📄 SECURITY.md                # Bezpečnostní informace
+├── 📄 LICENSE                    # MIT licence
 ├── 📄 .gitignore                 # Git ignore (chrání citlivé soubory)
 └── 📂 .venv/                     # Virtuální Python prostředí
 
@@ -214,6 +221,6 @@ python -m tinytuya wizard
 
 ---
 
-**Autor**: GitHub Copilot  
+**Licence**: MIT  
 **Verze**: 2.0 - Univerzální Manager  
-**Datum**: 16. srpna 2025
+**Poslední aktualizace**: 28. října 2025
